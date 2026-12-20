@@ -14,8 +14,11 @@ Evolved from [PDU-Power-Monitor](https://github.com/DaHyper/PDU-Power-Monitor) â
 | `pip install -e ".[api]"` | JSON HTTP API |
 | `pip install -e ".[web]"` | Web dashboard + config UI + API |
 | `pip install -e ".[everything]"` | Same as `[web]` (convenience alias) |
+| `pip install -e ".[dev]"` | Core package and pytest for local tests |
 
 Alert delivery (email + webhooks) is built into the core package and activates when configured in `config.yaml`.
+
+`requirements.lock` pins the audited core and optional dependency set used by the Docker image. To use those same versions locally, add `-c requirements.lock` to a `pip install` command above. Refresh it with `uv pip compile pyproject.toml --all-extras --universal --upgrade --output-file requirements.lock`, then run `pip-audit -r requirements.lock`.
 
 ## Quick start
 

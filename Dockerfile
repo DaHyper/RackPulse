@@ -1,4 +1,4 @@
-FROM python:3.12-slim
+FROM python:3.15-slim
 
 WORKDIR /app
 
@@ -6,10 +6,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     openssh-client \
     && rm -rf /var/lib/apt/lists/*
 
-COPY pyproject.toml README.md requirements.txt ./
+COPY pyproject.toml README.md requirements.txt requirements.lock rackpulse_console.py ./
 COPY rackpulse ./rackpulse
 
-RUN pip install --no-cache-dir -e ".[web]"
+RUN pip install --no-cache-dir -c requirements.lock ".[web]"
 
 ENV RACKPULSE_CONFIG=/app/config.yaml
 
